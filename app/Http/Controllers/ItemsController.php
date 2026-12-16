@@ -31,4 +31,32 @@ class ItemsController extends Controller
         $itemsList = Items::all();
         return view("index", compact("itemsList"));
     }
+
+    public function update($id){
+        $item = Items::findOrFail($id);
+        return view("update", compact("item"));
+    }
+
+    public function updateItemHandler(Request $request, $id){
+        $request->validate([
+            "name" => "required|string|min:5|unique:items,name,$id",
+            "description" => "nullable|string",
+            "stock" => "required|integer|min:0"
+        ]);
+
+        $item = Items::findOrFail($id);
+        $item->name = $request->name;
+        $item->description = $request->description;
+        $item->stock = $request->stock;
+        $item->save();
+
+        return redirect("/items");
+    }
+
+    public function deleteItemHandler($id){
+        $item = Items::findOrFail($id);
+        $item->delete();
+
+        return redirect("/items");
+    }
 }

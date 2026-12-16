@@ -30,3 +30,6 @@ Route::post('/contact', function () {
 Route::get("/items", [ItemsController::class, "index"]);
 Route::get("/items/create", [ItemsController::class, "create"]);
 Route::post("/items/create", [ItemsController::class, "createItemHandler"]);
+Route::get("/items/update/{id}", [ItemsController::class, "update"]);
+Route::put("/items/update/{id}", [ItemsController::class, "updateItemHandler"]);
+Route::delete("/items/delete/{id}", [ItemsController::class, "deleteItemHandler"]);

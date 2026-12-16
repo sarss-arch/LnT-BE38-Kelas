@@ -18,6 +18,12 @@
                     <h5 class="card-title">{{ $item->name }}</h5>
                     <p class="card-text">{{ $item->description }}</p>
                     <p class="card-text">Stock: {{ $item->stock }}</p>
+                    <a href="/items/update/{{ $item->id }}" class="card-link">Edit</a>
+                    <form action="/items/delete/{{ $item->id }}" method="POST" class="d-inline">
+                        @csrf
+                        @method("DELETE")
+                        <button type="submit" class="btn btn-link text-danger p-0 m-0 align-baseline">Delete</button>
+                    </form>
                 </div>
             </div>
         @endforeach
