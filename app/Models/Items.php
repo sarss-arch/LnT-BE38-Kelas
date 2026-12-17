@@ -25,6 +25,6 @@ class Items extends Model
 
     public function category(): BelongsTo
     {
-        return $this->BelongsTo(ItemCategories::class, "category_id", "id");
+        return $this->belongsTo(ItemCategories::class, "category_id", "id");
     }
 }

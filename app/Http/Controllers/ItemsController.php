@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ItemCategories;
 use App\Models\Items;
 use Illuminate\Http\Request;
 
@@ -58,5 +59,17 @@ class ItemsController extends Controller
         $item->delete();
 
         return redirect("/items");
+    }
+
+    // Sesi 6: One-to-Many (kategori punya banyak barang)
+    public function categories(){
+        $categoryList = ItemCategories::all();
+        return view("categories", compact("categoryList"));
+    }
+
+    // Sesi 6: One-to-One (barang punya satu detail)
+    public function detail($id){
+        $item = Items::findOrFail($id);
+        return view("detail", compact("item"));
     }
 }

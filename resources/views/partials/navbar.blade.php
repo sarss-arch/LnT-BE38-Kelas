@@ -8,6 +8,8 @@
         <div class="collapse navbar-collapse" id="menuUtama">
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/items">Inventory</a>
+                <a class="nav-link" href="/categories">Kategori</a>
                 <a class="nav-link" href="/about">About</a>
                 <a class="nav-link" href="/contact">Contact</a>
             </div>

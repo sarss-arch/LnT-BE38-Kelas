@@ -33,3 +33,7 @@ Route::post("/items/create", [ItemsController::class, "createItemHandler"]);
 Route::get("/items/update/{id}", [ItemsController::class, "update"]);
 Route::put("/items/update/{id}", [ItemsController::class, "updateItemHandler"]);
 Route::delete("/items/delete/{id}", [ItemsController::class, "deleteItemHandler"]);
+
+// Sesi 6: Database Relationship
+Route::get("/categories", [ItemsController::class, "categories"]);
+Route::get("/items/detail/{id}", [ItemsController::class, "detail"]);

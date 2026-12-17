@@ -14,7 +14,7 @@ class ItemCategories extends Model
         'category'
     ];
     public function items(): HasMany {
-        return $this->HasMany(Items::class, "Category_id", "id");
+        return $this->hasMany(Items::class, "category_id", "id");
     }
 
     }

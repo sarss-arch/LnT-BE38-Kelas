@@ -16,8 +16,10 @@
             <div class="card mt-3" style="width: 18rem;">
                 <div class="card-body">
                     <h5 class="card-title">{{ $item->name }}</h5>
+                    <span class="badge text-bg-info">{{ $item->category->category ?? "Tanpa kategori" }}</span>
                     <p class="card-text">{{ $item->description }}</p>
                     <p class="card-text">Stock: {{ $item->stock }}</p>
+                    <a href="/items/detail/{{ $item->id }}" class="card-link">Detail</a>
                     <a href="/items/update/{{ $item->id }}" class="card-link">Edit</a>
                     <form action="/items/delete/{{ $item->id }}" method="POST" class="d-inline">
                         @csrf
